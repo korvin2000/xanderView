@@ -229,7 +229,13 @@ public class ImageCanvas extends Canvas implements MouseListener  {
 
     public void showImage() {
     	Graphics g = getGraphics();
-    	if (null != g) paint(g);
+    	if (null != g) {
+    		try {
+    			paint(g);
+    		} finally {
+    			g.dispose();
+    		}
+    	}
 //    	this.getParent().repaint();
     }
 
@@ -305,4 +311,3 @@ public class ImageCanvas extends Canvas implements MouseListener  {
 
 
 }
-

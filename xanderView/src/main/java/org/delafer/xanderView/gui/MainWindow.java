@@ -45,7 +45,7 @@ public final class MainWindow extends ImageLoader{
 	}
 
 	public void open(String path) {
-		if (path.startsWith("\"") && path.endsWith("\"")) path = path.substring(1, path.length()-1);
+		if (path != null && path.startsWith("\"") && path.endsWith("\"")) path = path.substring(1, path.length()-1);
 		initPath(path);
 		intitialize();
 		show();

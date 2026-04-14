@@ -23,7 +23,9 @@ import org.eclipse.swt.widgets.Display;
 import java.io.*;
 import java.nio.channels.FileChannel;
 import java.util.*;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class CopyService {
 
@@ -50,7 +52,8 @@ public class CopyService {
 	String pathTxt;
 	FileReader reader;
 	Boolean initialized = null;
-	private Queue<Runnable> queue;
+	private final BlockingQueue<Runnable> queue = new LinkedBlockingQueue<>();
+	private final AtomicBoolean workerStarted = new AtomicBoolean(false);
 
 	public int size() {
 		return images.size();
@@ -71,10 +74,12 @@ public class CopyService {
 
 	public boolean imageExist(ImageAbstract<?> img) {
 		boolean found = false;
-		for (ImageAbstract<?> next : this.images) {
-			if (img.size()==next.size()) {
-				next.CRC();
-				found = true;
+		synchronized (this.images) {
+			for (ImageAbstract<?> next : this.images) {
+				if (img.size()==next.size()) {
+					next.CRC();
+					found = true;
+				}
 			}
 		}
 		if (!found) return false;
@@ -88,7 +93,6 @@ public class CopyService {
 
 	private void init(String locationArg) {
 		String location = FilePath.as().dir(locationArg).div(true).forceExists().build();
-		queue = new LinkedList<Runnable>();
 		initializeByPath(location);
 
 	}
@@ -97,14 +101,16 @@ public class CopyService {
 		this.pathTxt = locationArg;
 		this.pathFile = new File(locationArg);
 		this.reader = new FileReader(pathFile, Recurse.Flat);
-		this.images = new HashSet<>();
+		this.images = Collections.synchronizedSet(new HashSet<>());
 		initializeInternal();
 
 	}
 
 	private ImageAbstract<?>  findByIdentifier(String ident) {
-		for (ImageAbstract<?> next : images) {
-			if (Equals.equal(next.getIdentifier(), ident)) return next;
+		synchronized (images) {
+			for (ImageAbstract<?> next : images) {
+				if (Equals.equal(next.getIdentifier(), ident)) return next;
+			}
 		}
 		return null;
 
@@ -120,49 +126,42 @@ public class CopyService {
 	}
 
 	public void copy(final ImageAbstract<?> entry, final CopyObserver observer) {
-			Thread worker = new Thread("copyService") {
-
+			checkInitialized();
+			startWorkerIfNeeded();
+			ApplInstance.openTasks.incrementAndGet();
+			queue.offer(new Runnable() {
 				@Override
-				public void run(){
-					checkInitialized();
-			        while ( true ) {
-			            try {
-			                Runnable work = null;
-			                synchronized ( queue ) {
-			                    while ( queue.isEmpty() ) queue.wait();
+				public void run() {
+					try {
+						observer.done(CopyService.this.copySync(entry));
+					} finally {
+						ApplInstance.openTasks.decrementAndGet();
+					}
+				}
+			});
 
-			                    // Get the next work item off of the queue
-			                    work = queue.remove();
-			                }
+//			return State.Ignore;
+	}
 
-			                // Process the work item
-			                ApplInstance.openTasks.decrementAndGet();
-			                work.run();
-			            }
-			            catch ( InterruptedException ie ) {
-			                break;  // Terminate
-			            }
-			        }
-			    }
-
+	private void startWorkerIfNeeded() {
+		if (workerStarted.compareAndSet(false, true)) {
+			Thread worker = new Thread("copyService") {
+				@Override
+				public void run() {
+					while (!Thread.currentThread().isInterrupted()) {
+						try {
+							Runnable work = queue.take();
+							work.run();
+						} catch (InterruptedException ie) {
+							Thread.currentThread().interrupt();
+						}
+					}
+				}
 			};
 			worker.setDaemon(true);
 			worker.setPriority(Thread.NORM_PRIORITY-2);
 			worker.start();
-
-			synchronized (queue) {
-				queue.add(new Runnable() {
-
-					@Override
-					public void run() {
-						observer.done(CopyService.this.copySync(entry));
-					}
-				});
-				ApplInstance.openTasks.incrementAndGet();
-				queue.notify();
-			}
-
-//			return State.Ignore;
+		}
 	}
 
 

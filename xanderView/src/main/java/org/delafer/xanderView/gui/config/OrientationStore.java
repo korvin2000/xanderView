@@ -2,6 +2,10 @@ package org.delafer.xanderView.gui.config;
 
 
 import java.io.*;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 import net.j7.commons.io.FilePath;
 import net.j7.commons.io.FilePath.PathType;
@@ -56,12 +60,7 @@ public class OrientationStore {
 	}
 
 	public void load() throws IOException {
-
-		FileInputStream fos = new FileInputStream(new File(fileName));
-		final DataInputStream dos = new DataInputStream(new BufferedInputStream(fos));
-
-
-		try {
+		try (DataInputStream dos = new DataInputStream(new BufferedInputStream(new FileInputStream(new File(fileName))))) {
 			while (true) {
 				long key = dos.readLong();
 				long value = dos.readLong();
@@ -70,11 +69,6 @@ public class OrientationStore {
 		} catch (EOFException e) {
 			//reached end of the file
 		}
-
-
-
-		dos.close();
-
 	}
 
 	public void save() throws IOException {
@@ -83,26 +77,31 @@ public class OrientationStore {
 
 		dirty = false;
 
-		FileOutputStream fos = new FileOutputStream(new File(fileName));
-		final DataOutputStream dos = new DataOutputStream(new BufferedOutputStream(fos));
-
-		map.forEach(new LongLongProcedure() {
-
-			@Override
-			public void apply(long key, long value)  {
-				try {
-					dos.writeLong(key);
-					dos.writeLong(value);
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-
-
+		Path target = Path.of(fileName);
+		Path tmp = Files.createTempFile(target.getParent(), "imagedata", ".tmp");
+		try {
+			try (DataOutputStream dos = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(tmp.toFile())))) {
+				map.forEach(new LongLongProcedure() {
+					@Override
+					public void apply(long key, long value)  {
+						try {
+							dos.writeLong(key);
+							dos.writeLong(value);
+						} catch (IOException e) {
+							throw new UncheckedIOException(e);
+						}
+					}
+				});
+				dos.flush();
 			}
-		});
-
-		dos.flush();
-		dos.close();
+			try {
+				Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			} catch (AtomicMoveNotSupportedException ignore) {
+				Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+			}
+		} finally {
+			Files.deleteIfExists(tmp);
+		}
 
 	}
 
