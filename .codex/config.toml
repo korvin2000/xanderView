@@ -1,0 +1,9 @@
+model = "gpt-5.4"
+reasoning_effort = "high"
+allowed_reasoning_effort = ["high", "xhigh"]
+
+instructions = """
+Always use model gpt-5.4 with reasoning effort high or xhigh.
+Prefer xhigh for architecture or algorithm work or other complex tasks.
+Keep changes minimal; avoid refactors unless required by the task.
+"""
