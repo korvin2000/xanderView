@@ -28,3 +28,4 @@ xanderView/target/
 xanderView/lib/
 **/**/dummy.md
 dependency-reduced-pom.xml
+thirddep-j7/src/test/resources/libs/
