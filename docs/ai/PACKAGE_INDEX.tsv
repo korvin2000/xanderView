@@ -21,7 +21,6 @@ commons-j7	org.apache.commons.io	util	ByteOrderMark,Charsets,IOUtils,LineIterato
 commons-j7	org.apache.commons.io.input	util	BOMInputStream,ClosedInputStream,ProxyInputStream,XmlStreamReader		commons-j7/src/main/java/org/apache/commons/io/input/BOMInputStream.java
 commons-j7	org.apache.commons.io.output	util	ByteArrayOutputStream,StringBuilderWriter		commons-j7/src/main/java/org/apache/commons/io/output/ByteArrayOutputStream.java
 commons-j7	org.eclipse.osgi.storage.url	util	BundleEntry,BundleURLConnection		commons-j7/src/main/java/org/eclipse/osgi/storage/url/BundleEntry.java
-security	(default)	unknown	Helper,ListAlgorithms,ListAlgorithmsMT,ListAlgorithmsMTE	crypto playground outside the active reactor	security/src/main/java/Helper.java
 thirddep-j7	com.luciad.imageio.webp	image-decoding	VP8StatusCode,WebP,WebPDecoderOptions,WebPEncoderOptions	ImageIO WebP codec plus native loader	thirddep-j7/src/main/java/com/luciad/imageio/webp/VP8StatusCode.java
 thirddep-j7	com.mortennobel.imagescaling	image-decoding	AdvancedResizeOp,BellFilter,BiCubicFilter,BiCubicHighFreqResponse	vendored Nobel resampling algorithms used by ScaleFactory	thirddep-j7/src/main/java/com/mortennobel/imagescaling/AdvancedResizeOp.java
 thirddep-j7	com.mortennobel.imagescaling.experimental	image-decoding	ImprovedMultistepRescaleOp,ResampleOpSingleThread	vendored Nobel resampling algorithms used by ScaleFactory	thirddep-j7/src/main/java/com/mortennobel/imagescaling/experimental/ImprovedMultistepRescaleOp.java
@@ -94,17 +93,3 @@ xanderView	org.delafer.xanderView.scale.others	image-decoding	BufferedImageResiz
 xanderView	org.delafer.xanderView.scale.test	test	TestDownscale,Tester,TesterQuality,TesterSingle	test or local harness sources	xanderView/src/test/java/org/delafer/xanderView/scale/test/TestDownscale.java
 xanderView	org.delafer.xanderView.sound	UI	SoundBeep	loads /audio/sound01.wav for loop boundary beeps	xanderView/src/main/java/org/delafer/xanderView/sound/SoundBeep.java
 xanderView	org.delafer.xanderView.tests	test	EncryptorOld,Test,TestRead,Testttt	test or local harness sources	xanderView/src/test/java/org/delafer/xanderView/tests/EncryptorOld.java
-xmlbench	org.delafer.xmlbench	UI	MainWindow,Shutdown,TimeUtils	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/MainWindow.java
-xmlbench	org.delafer.xmlbench.compressors	UI	CompressionFactory,DummyCompressionOutputStream,Exificient,FixedDeflaterOutputStream	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/compressors/CompressionFactory.java
-xmlbench	org.delafer.xmlbench.config	UI	Config,Constants,Helpers,StreamHelpers	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/config/Config.java
-xmlbench	org.delafer.xmlbench.dialogs	UI	FileOpenDialog	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/dialogs/FileOpenDialog.java
-xmlbench	org.delafer.xmlbench.gui	UI	FlowLayout	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/gui/FlowLayout.java
-xmlbench	org.delafer.xmlbench.resources	UI	ByteArrayOS,CompressedFile,Convertors,ExternalFile	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/resources/ByteArrayOS.java
-xmlbench	org.delafer.xmlbench.stats	UI	Statistic,StatsUpdaterThread	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/stats/Statistic.java
-xmlbench	org.delafer.xmlbench.test	UI	FindIt	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/test/FindIt.java
-xmlbench	org.delafer.xmlbench.wizard	UI	LinkedChain,SmartWizard,UIHelpers	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/wizard/LinkedChain.java
-xmlbench	org.delafer.xmlbench.wizard.buttons	UI	AbstractBtnData,ButtonManager,DynamicBtnData,IActivateBtnTask	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/wizard/buttons/AbstractBtnData.java
-xmlbench	org.delafer.xmlbench.wizard.buttons.tasks	UI	AsyncButtonTask,ButtonsEnabler,IButtonTask	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/wizard/buttons/tasks/AsyncButtonTask.java
-xmlbench	org.delafer.xmlbench.wizard.job	UI	CompressorThread,TaskChain,ThreadController	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/wizard/job/CompressorThread.java
-xmlbench	org.delafer.xmlbench.wizard.pages	UI	AbstractPage,AbstractWizardPage,CachePage,CachePageWP	legacy SWT and XML compression workbench outside root reactor	xmlbench/src/main/java/org/delafer/xmlbench/wizard/pages/AbstractPage.java
-zip5j	org.delafer.zip5j	archive	MainWindow,Starter,SuperPi,Test	legacy zip utility playground outside root reactor	zip5j/src/main/java/org/delafer/zip5j/MainWindow.java
